@@ -4,7 +4,7 @@ from streamlit_scroll_to_top import scroll_to_here
 
 import streamlit as st
 
-from components.comment_evaluation import render_rubric
+from components.comment_evaluation import render_rubric, render_fidelity
 from components.comment_view import render_essay
 from components.navigation import render_navigation
 from components.pair_evaluation import render_pair_validation
@@ -268,7 +268,7 @@ def render_app(essays, questions, rubric):
 
     # Saved annotations
     rubric_saved = current_labels.get("rubric_answers", {})
-    pair_saved = current_labels.get("pairs", [])
+    fidelity_saved = current_labels.get("fidelity_information", {})
     missing_saved = current_labels.get("missing_pairs_feedback", "")
 
     # Create the annotation options
@@ -276,6 +276,11 @@ def render_app(essays, questions, rubric):
 
         # Part I: the rubric
         rubric_stage = render_rubric(essay_id, rubric_obj, rubric_saved)
+
+        st.divider
+
+        # Part II: the fidelity test
+        fidelity_stage = render_fidelity(fidelity_saved)
 
     # Breakout point
     return
