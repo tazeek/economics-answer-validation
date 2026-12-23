@@ -121,20 +121,20 @@ def attempt_email(final_json: dict):
         st.error(f"The submission is safely stored in MongoDB, but the email could not be confirmed: {exc}")
 
 
-def submit_all(comments: list[dict]):
+def submit_all(essays):
     user_id = st.session_state.active_annotator
     progress = st.session_state.progress
 
     # Check if completed
-    count = completed_count(comments, progress["annotations"])
+    count = completed_count(essays, progress["annotations"])
 
-    if count != len(comments):
-        st.error(f"Please complete all comments before submitting. Completed: {count}/{len(comments)}.")
+    if count != len(essays):
+        st.error(f"Please complete all comments before submitting. Completed: {count}/{len(essays)}.")
         return
 
     # Prepare the final submission
     final_json = build_final_submission(
-        user_id=user_id, comments=comments, annotations=progress["annotations"],
+        user_id=user_id, comments=essays, annotations=progress["annotations"],
         submission_reference=str(uuid.uuid4()), submitted_at=datetime.now(timezone.utc).isoformat(),
     )
 
@@ -210,17 +210,42 @@ def render_app(essays, questions, rubric):
     st.markdown(f"Signed in as `{user_id}`")
     st.progress(done / total, text=f"Completed {done} of {total} essays")
 
-    # Breakout point
-    return
-
-    st.title("Social Media AI-generated Ad Annotation")
-    st.markdown(f"Signed in as `{user_id}`")
-    st.progress(done / total, text=f"Completed {done} of {total} comments")
-
     if st.button("Submit all annotations", type="primary", use_container_width=True):
-            submit_all(comments)
+        submit_all(essays)
 
     index = st.session_state.current_index
+
+    # Sidebar
+    # For the sidebar
+    with st.sidebar:
+
+        # Check if the dropdown has a new index selected
+        possible_new_index = render_navigation(essays, annotations, index) 
+
+        # Re-run if it is different
+        # We also need to ensure that this new index is not overwritten
+        if possible_new_index != index:
+            st.session_state.current_index = possible_new_index
+            st.session_state.can_ignore = True
+            st.rerun()
+
+        st.divider()
+
+        # For signing out
+        if st.button("Sign out", use_container_width=True):
+            try:
+                persist_current()
+            except Exception as exc:
+                st.error(f"Could not save progress before signing out: {exc}")
+                return
+            
+            st.session_state.active_annotator = None
+            st.session_state.progress = None
+            st.session_state.current_index = 0
+            st.rerun()
+
+    # Breakout point
+    return
 
     # For the sidebar
     with st.sidebar:
@@ -336,11 +361,7 @@ def main():
 
     # Load the files for global usage: essay, question, rubric
     essays, questions, rubric = load_files()
-
-    print(len(essays))
-    print(len(questions))
-    print(len(rubric))
-
+    
     # Get the next selected index
     if ('can_ignore' in st.session_state) and st.session_state.can_ignore:
         ...
