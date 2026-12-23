@@ -286,7 +286,7 @@ def render_app(essays, questions, rubric):
         st.divider()
 
         # Part II: the fidelity test
-        fidelity_stage = render_fidelity(fidelity_saved)
+        fidelity_stage = render_fidelity(fidelity_saved, essay_id)
 
         # Save once all done
         save_clicked = st.form_submit_button("Save comment", type="primary", use_container_width=True)

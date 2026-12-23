@@ -7,7 +7,7 @@ def _index(options: list, value):
     except ValueError:
         return None
 
-def render_fidelity(fidelity_saved):
+def render_fidelity(fidelity_saved, essay_id):
 
     st.markdown("## Essay Fidelity Assessment")
 
@@ -19,11 +19,11 @@ def render_fidelity(fidelity_saved):
         "Somewhat natural",
         "Very natural"
     ]
-
+    
     naturalness = st.radio(
         "How natural does this essay read as a response written by a real student?",
         naturalness_options,
-        key="overall_naturalness",
+        key=f"overall_naturalness_{essay_id}",
         index=_index(naturalness_options, fidelity_saved.get("overall_naturalness")),
         horizontal=True
     )
@@ -40,7 +40,7 @@ def render_fidelity(fidelity_saved):
     consistency = st.radio(
         "How consistent is the writing style throughout the essay?",
         consistency_options,
-        key="writing_consistency",
+        key=f"writing_consistency_{essay_id}",
         index=_index(consistency_options, fidelity_saved.get("writing_consistency")),
         horizontal=True
     )
@@ -61,7 +61,7 @@ def render_fidelity(fidelity_saved):
     fidelity = st.radio(
         text,
         fidelity_options,
-        key="fidelity_assessment",
+        key=f"fidelity_assessment_{essay_id}",
         index=_index(fidelity_options, fidelity_saved.get("fidelity_assessment")),
         horizontal=True
     )
