@@ -16,7 +16,14 @@ def is_essay_complete(candidate):
         return False
 
     # Check for rubric
-    ...
+    rubric_answers = candidate.get("rubric_answers", {})
+
+    for answer in rubric_answers.values():
+
+        if not answer:
+            return False
+
+    return True
 
 
 def is_comment_complete(annotation: dict, predicted_pairs: list[dict]) -> bool:

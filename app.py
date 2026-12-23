@@ -17,6 +17,8 @@ from services.database import (
 from services.email_service import send_submission_email
 from utils.config import authenticate, load_files
 
+from pprint import pprint
+
 st.set_page_config(page_title="Social Media AI-Ad Annotation", page_icon="🗂️", layout="wide")
 
 if "scroll_to_top" in st.session_state:
@@ -288,7 +290,7 @@ def render_app(essays, questions, rubric):
 
             candidate = {
                 "rubric_answers": rubric_stage,
-                "fidelity_information": fidelity_saved,
+                "fidelity_information": fidelity_stage,
                 "completed": False,
                 "last_saved_at": datetime.now(timezone.utc).isoformat()
             }
@@ -299,6 +301,28 @@ def render_app(essays, questions, rubric):
             if not is_comment_complete(candidate, predicted_pairs):
                 st.error("This essay cannot be marked complete yet. Fill all required fields.")
                 incomplete = True
+
+            if not incomplete:
+
+                candidate["completed"] = True
+
+                # Save to database
+                annotations[essay_id] = candidate
+                progress["annotations"] = annotations
+    
+                try:
+                    save_progress(user_id, progress)
+                    st.session_state.progress = progress
+                    st.success("Comment saved to MongoDB.")
+    
+                    next_index = find_next_incomplete(essays, annotations, st.session_state.current_index)
+                    st.session_state.current_index = next_index
+                    st.session_state.can_ignore = False
+                    st.session_state.scroll_to_top = True
+                    st.rerun()
+    
+                except Exception as exc:
+                    st.error(f"Could not save this comment: {exc}")
             
 
     # Breakout point
