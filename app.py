@@ -9,7 +9,7 @@ from components.comment_view import render_essay
 from components.navigation import render_navigation
 from components.pair_evaluation import render_pair_validation
 from services.annotation_service import (
-    build_final_submission, completed_count, get_comment_annotation, is_comment_complete,
+    build_final_submission, completed_count, get_essay_annotation, is_comment_complete,
 )
 from services.database import (
     finalize_submission, get_final_submission, load_progress, save_progress, update_email_status,
@@ -263,13 +263,12 @@ def render_app(essays, questions, rubric):
     rubric_obj = essay_helper(rubric, question_id)
 
     # Prepare the display
-    current_labels = get_comment_annotation(annotations, essay_id)
+    current_labels = get_essay_annotation(annotations, essay_id)
     predicted_pairs = render_essay(essay, question_obj)
 
     # Saved annotations
     rubric_saved = current_labels.get("rubric_answers", {})
     fidelity_saved = current_labels.get("fidelity_information", {})
-    missing_saved = current_labels.get("missing_pairs_feedback", "")
 
     # Create the annotation options
     with st.form(f"annotation_form_{essay_id}"):
@@ -297,66 +296,54 @@ def render_app(essays, questions, rubric):
             # Check for completion
             incomplete = False
 
+            if not is_comment_complete(candidate, predicted_pairs):
+                st.error("This essay cannot be marked complete yet. Fill all required fields.")
+                incomplete = True
+            
+
     # Breakout point
     return
 
-    # Saved annotations
-    stage_a_saved = current_labels.get("stage_a", {})
-    pair_saved = current_labels.get("pairs", [])
-    missing_saved = current_labels.get("missing_pairs_feedback", "")
 
-    with st.form(f"annotation_form_{comment_id}"):
+    if save_clicked:
 
-        # Stage A: The comment-level evaluation
-        stage_a = render_stage_a(comment, stage_a_saved)
+        # Prepare the database storage
+        candidate = {
+            "stage_a": stage_a,
+            "pairs": pair_results,
+            "missing_pairs_feedback": missing_feedback,
+            "completed": False,
+            "last_saved_at": datetime.now(timezone.utc).isoformat(),
+        }
 
-        st.divider()
+        # Check for completion
+        incomplete = False
+        
+        if not is_comment_complete(candidate, predicted_pairs):
+            st.error("This comment cannot be marked complete yet. Fill all required fields.")
+            incomplete = True
 
-        # Stage B: The aspect-pair evaluation
-        pair_results, missing_feedback = render_pair_validation(comment_id, predicted_pairs, pair_saved, missing_saved)
+        if not incomplete:
 
-        # Save once all done
-        save_clicked = st.form_submit_button("Save comment", type="primary", use_container_width=True)
+            candidate["completed"] = True
 
-        if save_clicked:
+            # Save to the database
+            annotations[comment_id] = candidate
+            progress["annotations"] = annotations
 
-            # Prepare the database storage
-            candidate = {
-                "stage_a": stage_a,
-                "pairs": pair_results,
-                "missing_pairs_feedback": missing_feedback,
-                "completed": False,
-                "last_saved_at": datetime.now(timezone.utc).isoformat(),
-            }
+            try:
+                save_progress(user_id, progress)
+                st.session_state.progress = progress
+                st.success("Comment saved to MongoDB.")
 
-            # Check for completion
-            incomplete = False
-            
-            if not is_comment_complete(candidate, predicted_pairs):
-                st.error("This comment cannot be marked complete yet. Fill all required fields.")
-                incomplete = True
+                next_index = find_next_incomplete(comments, annotations, st.session_state.current_index)
+                st.session_state.current_index = next_index
+                st.session_state.can_ignore = False
+                st.session_state.scroll_to_top = True
+                st.rerun()
 
-            if not incomplete:
-
-                candidate["completed"] = True
-
-                # Save to the database
-                annotations[comment_id] = candidate
-                progress["annotations"] = annotations
-
-                try:
-                    save_progress(user_id, progress)
-                    st.session_state.progress = progress
-                    st.success("Comment saved to MongoDB.")
-
-                    next_index = find_next_incomplete(comments, annotations, st.session_state.current_index)
-                    st.session_state.current_index = next_index
-                    st.session_state.can_ignore = False
-                    st.session_state.scroll_to_top = True
-                    st.rerun()
-
-                except Exception as exc:
-                    st.error(f"Could not save this comment: {exc}")
+            except Exception as exc:
+                st.error(f"Could not save this comment: {exc}")
 
 
 def main():

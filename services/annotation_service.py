@@ -1,10 +1,22 @@
 from typing import Any
 
 
-def get_comment_annotation(annotations: dict, essay_id: str) -> dict:
+def get_essay_annotation(annotations: dict, essay_id: str) -> dict:
 
     # Get the annotation of the current comment
     return annotations.get(str(essay_id), {})
+
+def is_essay_complete(candidate):
+
+    # Check for fidelity
+    fidelity_related = candidate.get("fidelity_information", {})
+    checks = ["overall_naturalness", "writing_consistency", "fidelity_assessment"]
+
+    if any(not fidelity_related.get(key) for key in checks):
+        return False
+
+    # Check for rubric
+    ...
 
 
 def is_comment_complete(annotation: dict, predicted_pairs: list[dict]) -> bool:
@@ -12,7 +24,7 @@ def is_comment_complete(annotation: dict, predicted_pairs: list[dict]) -> bool:
 
     # Check for Stage A
     stage_a = annotation.get("stage_a", {})
-    required_a = ["emotion_verdict", "stance_verdict", "relation_verdict"]
+    required_a = ["overall_naturalness", "writing_consistency", "fidelity_assessment"]
 
     if any(not stage_a.get(key) for key in required_a):
         return False
