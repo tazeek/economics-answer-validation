@@ -9,9 +9,7 @@ def _index(options: list, value):
 
 def render_fidelity(fidelity_saved):
 
-    st.markdown("## Essay Fidelity Assessmentg")
-
-    st.write("Please evaluate the essay based on the following three dimensions.")
+    st.markdown("## Essay Fidelity Assessment")
 
     # Q1: Overall Naturalness
     naturalness_options = [

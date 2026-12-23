@@ -277,7 +277,7 @@ def render_app(essays, questions, rubric):
         # Part I: the rubric
         rubric_stage = render_rubric(essay_id, rubric_obj, rubric_saved)
 
-        st.divider
+        st.divider()
 
         # Part II: the fidelity test
         fidelity_stage = render_fidelity(fidelity_saved)
