@@ -244,8 +244,6 @@ def render_app(essays, questions, rubric):
             st.session_state.can_ignore = True
             st.rerun()
 
-        st.divider()
-
         # For signing out
         if st.button("Sign out", use_container_width=True):
             try:
@@ -282,8 +280,6 @@ def render_app(essays, questions, rubric):
 
         # Part I: the rubric
         rubric_stage = render_rubric(essay_id, rubric_obj, rubric_saved)
-
-        st.divider()
 
         # Part II: the fidelity test
         fidelity_stage = render_fidelity(fidelity_saved, essay_id)
@@ -322,8 +318,10 @@ def render_app(essays, questions, rubric):
     
                     next_index = find_next_incomplete(essays, annotations, st.session_state.current_index)
                     st.session_state.current_index = next_index
+
                     st.session_state.can_ignore = False
                     st.session_state.scroll_to_top = True
+
                     st.rerun()
     
                 except Exception as exc:

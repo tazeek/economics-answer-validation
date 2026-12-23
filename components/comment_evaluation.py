@@ -9,62 +9,66 @@ def _index(options: list, value):
 
 def render_fidelity(fidelity_saved, essay_id):
 
-    st.markdown("## Essay Fidelity Assessment")
+    naturalness = None
+    consistency = None
+    fidelity = None
 
-    # Q1: Overall Naturalness
-    naturalness_options = [
-        "Very unnatural",
-        "Somewhat unnatural",
-        "Neither natural nor unnatural",
-        "Somewhat natural",
-        "Very natural"
-    ]
-    
-    naturalness = st.radio(
-        "How natural does this essay read as a response written by a real student?",
-        naturalness_options,
-        key=f"overall_naturalness_{essay_id}",
-        index=_index(naturalness_options, fidelity_saved.get("overall_naturalness")),
-        horizontal=True
-    )
+    with st.expander("Essay Fidelity Assessment", expanded=True):
+        
+        # Q1: Overall Naturalness
+        naturalness_options = [
+            "Very unnatural",
+            "Somewhat unnatural",
+            "Neither natural nor unnatural",
+            "Somewhat natural",
+            "Very natural"
+        ]
+        
+        naturalness = st.radio(
+            "How natural does this essay read as a response written by a real student?",
+            naturalness_options,
+            key=f"overall_naturalness_{essay_id}",
+            index=_index(naturalness_options, fidelity_saved.get("overall_naturalness")),
+            horizontal=True
+        )
 
-    # Q2: Writing Consistency
-    consistency_options = [
-        "Very inconsistent",
-        "Somewhat inconsistent",
-        "Neither consistent nor inconsistent",
-        "Somewhat consistent",
-        "Very consistent"
-    ]
+        # Q2: Writing Consistency
+        consistency_options = [
+            "Very inconsistent",
+            "Somewhat inconsistent",
+            "Neither consistent nor inconsistent",
+            "Somewhat consistent",
+            "Very consistent"
+        ]
 
-    consistency = st.radio(
-        "How consistent is the writing style throughout the essay?",
-        consistency_options,
-        key=f"writing_consistency_{essay_id}",
-        index=_index(consistency_options, fidelity_saved.get("writing_consistency")),
-        horizontal=True
-    )
+        consistency = st.radio(
+            "How consistent is the writing style throughout the essay?",
+            consistency_options,
+            key=f"writing_consistency_{essay_id}",
+            index=_index(consistency_options, fidelity_saved.get("writing_consistency")),
+            horizontal=True
+        )
 
-    # Q3: Fidelity Assessment
-    text = "To what extent does the essay resemble an authentic student-written " + \
-            "response rather than text that appears artificially generated or " + \
-            "overly constructed?"
+        # Q3: Fidelity Assessment
+        text = "To what extent does the essay resemble an authentic student-written " + \
+                "response rather than text that appears artificially generated or " + \
+                "overly constructed?"
 
-    fidelity_options = [
-        "Not at all",
-        "To a small extent",
-        "To a moderate extent",
-        "To a large extent",
-        "To a very large extent"
-    ]
+        fidelity_options = [
+            "Not at all",
+            "To a small extent",
+            "To a moderate extent",
+            "To a large extent",
+            "To a very large extent"
+        ]
 
-    fidelity = st.radio(
-        text,
-        fidelity_options,
-        key=f"fidelity_assessment_{essay_id}",
-        index=_index(fidelity_options, fidelity_saved.get("fidelity_assessment")),
-        horizontal=True
-    )
+        fidelity = st.radio(
+            text,
+            fidelity_options,
+            key=f"fidelity_assessment_{essay_id}",
+            index=_index(fidelity_options, fidelity_saved.get("fidelity_assessment")),
+            horizontal=True
+        )
 
     # Return annotations
     return {
@@ -75,34 +79,32 @@ def render_fidelity(fidelity_saved, essay_id):
 
 def render_rubric(essay_id, rubric, saved_rubric):
 
-    st.markdown("## Rubric Answering")
-    st.caption("Give marks where necessary if the essay fulfills the conditions or such")
-
     saved_rubric = saved_rubric or {}
     criterias = rubric['criteria']
 
     results = {}
 
-    for criteria in criterias:
+    with st.expander("Rubric Answering", expanded=True):
 
-        criteria_id = criteria['criteria_id']
-        current_answer = saved_rubric.get(criteria_id, None)
+        for criteria in criterias:
 
-        maximum_marks = criteria['maximum_marks_allowed']
-        possible_marks = list(range(0, maximum_marks + 1))
+            criteria_id = criteria['criteria_id']
+            current_answer = saved_rubric.get(criteria_id, None)
 
-        # Display the criteria
-        marks_given = st.radio(
-            f"{criteria['criteria']} (Maximum marks: {criteria['maximum_marks_allowed']})",
-            possible_marks,
-            index=_index(possible_marks, current_answer),
-            key=f"marks_{essay_id}_{criteria_id}",
-            horizontal=True,
-        )
+            maximum_marks = criteria['maximum_marks_allowed']
+            possible_marks = list(range(0, maximum_marks + 1))
 
-        # Add to the array
-        results[criteria_id] = marks_given
-        
+            # Display the criteria
+            marks_given = st.radio(
+                f"{criteria['criteria']} (Maximum marks: {criteria['maximum_marks_allowed']})",
+                possible_marks,
+                index=_index(possible_marks, current_answer),
+                key=f"marks_{essay_id}_{criteria_id}",
+                horizontal=True,
+            )
+
+            # Add to the array
+            results[criteria_id] = marks_given
 
     return results
 
