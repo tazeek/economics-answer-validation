@@ -21,7 +21,7 @@ def render_essay(essay, question) -> list[dict]:
     st.markdown(f"### ID: `{essay['essay_id']}`")
 
     st.markdown("**Question**")
-    #st.info(f"{parent_text}")
+    st.info(f"{question['prompt']}")
 
     st.markdown("**Answered Essay:**")
     st.info(essay['essay'])

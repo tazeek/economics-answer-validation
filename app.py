@@ -190,6 +190,14 @@ def render_completed():
         st.session_state.current_index = 0
         st.rerun()
 
+def get_question(questions, id):
+
+    for question in questions:
+        if question['question_id'] == id:
+            return question
+
+    return None
+
 
 def render_app(essays, questions, rubric):
 
@@ -249,9 +257,12 @@ def render_app(essays, questions, rubric):
     essay = essays[index]
     essay_id = str(essay["essay_id"])
 
+    question_id = essay['question_id']
+    question_obj = get_question(questions, question_id)
+
     # Old annotations
     current_labels = get_comment_annotation(annotations, essay_id)
-    predicted_pairs = render_essay(essay, questions)
+    predicted_pairs = render_essay(essay, question_obj)
 
     # Breakout point
     return
