@@ -20,7 +20,7 @@ def is_essay_complete(candidate):
 
     for answer in rubric_answers.values():
 
-        if not answer:
+        if answer is None:
             return False
 
     return True

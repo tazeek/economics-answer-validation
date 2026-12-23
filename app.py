@@ -17,8 +17,6 @@ from services.database import (
 from services.email_service import send_submission_email
 from utils.config import authenticate, load_files
 
-from pprint import pprint
-
 st.set_page_config(page_title="Social Media AI-Ad Annotation", page_icon="🗂️", layout="wide")
 
 if "scroll_to_top" in st.session_state:
@@ -53,7 +51,7 @@ def login_screen():
     Your task is to evaluate each essay through two stages.
     """)
 
-    st.subheader("Stage 1: Rubric-based Assessment")
+    st.subheader("Rubric-based Assessment")
 
     st.markdown("""
     Evaluate the essay using the provided assessment rubrics. Read each
@@ -61,7 +59,7 @@ def login_screen():
     the essay fulfils the specified requirements.
     """)
 
-    st.subheader("Stage 2: Essay Fidelity Assessment")
+    st.subheader("Essay Fidelity Assessment")
 
     st.markdown("""
     Evaluate the essay based on the following three dimensions:
@@ -274,6 +272,9 @@ def render_app(essays, questions, rubric):
     # Prepare the display
     current_labels = get_essay_annotation(annotations, essay_id)
     predicted_pairs = render_essay(essay, question_obj)
+
+    #print(current_labels)
+    #print("\n\n")
 
     # Saved annotations
     rubric_saved = current_labels.get("rubric_answers", {})
