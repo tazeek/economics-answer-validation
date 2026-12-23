@@ -17,7 +17,7 @@ from services.database import (
 from services.email_service import send_submission_email
 from utils.config import authenticate, load_files
 
-st.set_page_config(page_title="Social Media AI-Ad Annotation", page_icon="🗂️", layout="wide")
+st.set_page_config(page_title="EconsEssay: Essay Annotation", page_icon="🔍", layout="wide")
 
 if "scroll_to_top" in st.session_state:
     scroll_to_here(0, key="top_anchor")  # 0 ms delay
@@ -272,9 +272,6 @@ def render_app(essays, questions, rubric):
     # Prepare the display
     current_labels = get_essay_annotation(annotations, essay_id)
     predicted_pairs = render_essay(essay, question_obj)
-
-    #print(current_labels)
-    #print("\n\n")
 
     # Saved annotations
     rubric_saved = current_labels.get("rubric_answers", {})
