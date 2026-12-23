@@ -25,28 +25,6 @@ def is_essay_complete(candidate):
 
     return True
 
-
-def is_comment_complete(annotation: dict, predicted_pairs: list[dict]) -> bool:
-
-
-    # Check for Stage A
-    stage_a = annotation.get("stage_a", {})
-    required_a = ["overall_naturalness", "writing_consistency", "fidelity_assessment"]
-
-    if any(not stage_a.get(key) for key in required_a):
-        return False
-
-    # Check for Stage B
-    pairs = annotation.get("pairs", [])
-    for pair in pairs:
-
-        # Need both aspect and emotion
-        if (not pair.get("aspect_verdict")) or (not pair.get("emotion_verdict")):
-            return False
-        
-    return True
-
-
 def completed_count(comments: list[dict], annotations: dict) -> int:
 
     # Find the number of comments completed

@@ -9,7 +9,7 @@ from components.comment_view import render_essay
 from components.navigation import render_navigation
 from components.pair_evaluation import render_pair_validation
 from services.annotation_service import (
-    build_final_submission, completed_count, get_essay_annotation, is_comment_complete,
+    build_final_submission, completed_count, get_essay_annotation, is_essay_complete,
 )
 from services.database import (
     finalize_submission, get_final_submission, load_progress, save_progress, update_email_status,
@@ -298,7 +298,7 @@ def render_app(essays, questions, rubric):
             # Check for completion
             incomplete = False
 
-            if not is_comment_complete(candidate, predicted_pairs):
+            if not is_essay_complete(candidate):
                 st.error("This essay cannot be marked complete yet. Fill all required fields.")
                 incomplete = True
 
@@ -323,51 +323,6 @@ def render_app(essays, questions, rubric):
     
                 except Exception as exc:
                     st.error(f"Could not save this comment: {exc}")
-            
-
-    # Breakout point
-    return
-
-
-    if save_clicked:
-
-        # Prepare the database storage
-        candidate = {
-            "stage_a": stage_a,
-            "pairs": pair_results,
-            "missing_pairs_feedback": missing_feedback,
-            "completed": False,
-            "last_saved_at": datetime.now(timezone.utc).isoformat(),
-        }
-
-        # Check for completion
-        incomplete = False
-        
-        if not is_comment_complete(candidate, predicted_pairs):
-            st.error("This comment cannot be marked complete yet. Fill all required fields.")
-            incomplete = True
-
-        if not incomplete:
-
-            candidate["completed"] = True
-
-            # Save to the database
-            annotations[comment_id] = candidate
-            progress["annotations"] = annotations
-
-            try:
-                save_progress(user_id, progress)
-                st.session_state.progress = progress
-                st.success("Comment saved to MongoDB.")
-
-                next_index = find_next_incomplete(comments, annotations, st.session_state.current_index)
-                st.session_state.current_index = next_index
-                st.session_state.can_ignore = False
-                st.session_state.scroll_to_top = True
-                st.rerun()
-
-            except Exception as exc:
-                st.error(f"Could not save this comment: {exc}")
 
 
 def main():
