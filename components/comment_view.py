@@ -6,6 +6,8 @@ def render_essay(essay, question) -> list[dict]:
     st.markdown(f"**Question**: {question['prompt']}")
 
     st.markdown("**Answered Essay:**")
-    st.info(essay['essay'])
+
+    essay_display = essay['essay'].replace("$", r"\$")
+    st.info(essay_display)
 
     return None
