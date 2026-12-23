@@ -15,7 +15,7 @@ from services.database import (
     finalize_submission, get_final_submission, load_progress, save_progress, update_email_status,
 )
 from services.email_service import send_submission_email
-from utils.config import authenticate, load_comments_json
+from utils.config import authenticate, load_files
 
 st.set_page_config(page_title="Social Media AI-Ad Annotation", page_icon="🗂️", layout="wide")
 
@@ -432,14 +432,18 @@ def main():
 
     # Load the files for global usage: essay, question, rubric
     user_id = st.session_state.active_annotator
+    essays, questions, rubric = load_files()
 
-    comments = load_comments_json(st.secrets[user_id]['split'])
+    print(len(essays))
+    print(len(questions))
+    print(len(rubric))
 
     # Get the next selected index
     if ('can_ignore' in st.session_state) and st.session_state.can_ignore:
         ...
     else:
-        st.session_state.current_index = find_next_incomplete(comments,st.session_state.progress['annotations'],0)
+        ...
+        #st.session_state.current_index = find_next_incomplete(essays,st.session_state.progress['annotations'],0)
 
     # Check for active annotator from the database
     # Load the progress from what was completed
@@ -447,7 +451,7 @@ def main():
         st.session_state.progress = load_progress(st.session_state.active_annotator)
 
     # Create the app layout
-    render_app(comments)
+    #render_app(comments)
 
 if __name__ == "__main__":
     main()

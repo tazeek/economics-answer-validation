@@ -22,20 +22,25 @@ def authenticate(user_id: str, password: str) -> bool:
 
     return True
 
-def load_comments_json(file_target):
+def load_files():
 
-    # Check for path
-    path = Path(f"{file_target}.json")
+    essays_output_file = "files/essay_output"
+    essay_questions_file = "files/question_list"
+    essay_rubrics_file = "files/rubrics"
 
-    if not path.exists():
-        raise FileNotFoundError(f"Could not find {path.resolve()}")
+    # Load the essays
+    all_essays = []
+    with open(f'{essays_output_file}.json', "r", encoding="utf-8") as f:
+        all_essays = json.load(f)
 
-    all_comments = []
-    with open(f'{file_target}.json', "r", encoding="utf-8") as f:
-        all_comments = json.load(f) 
+    # Load the questions
+    all_questions = []
+    with open(f'{essay_questions_file}.json', "r", encoding="utf-8") as f:
+        all_questions = json.load(f)
 
-    # Convert to Dataframe and add the ID
-    df = pd.DataFrame(all_comments)
-    df["comment_id"] = [f"ANN_{i}" for i in range(1, len(df) + 1)]
+    # Load the rubrics
+    all_rubric = []
+    with open(f'{essay_rubrics_file}.json', "r", encoding="utf-8") as f:
+        all_rubric = json.load(f)
 
-    return df.to_dict(orient="records")
+    return all_essays, all_questions, all_rubric

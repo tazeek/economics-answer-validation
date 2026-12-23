@@ -1,0 +1,672 @@
+[
+  {
+    "question_id": "QUES_1",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "GDP defined as the total monetary value of all goods and services produced.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "GDP is correctly qualified as produced within a country's borders, in a specific time period.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Inflation defined as a general/sustained rise in the price level of goods and services over time.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Inflation is correctly linked to a reduction in purchasing power.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Unemployment defines people capable of and actively seeking work who cannot find employment.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Unemployment correctly distinguishes 'actively seeking' from simply 'not working' (excludes those not in the labour force).",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_2",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "States that adding more units of a variable input eventually leads to a decreasing marginal output.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Correctly notes the condition: other inputs/technology held fixed.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_3",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Stating that a fixed or representative basket of household goods and services must be selected.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Selecting a base year and/or assigning weights according to household spending patterns.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Stating that prices must be collected for the base year and relevant comparison year.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Calculating the total cost of the basket in each relevant year.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Providing the correct CPI procedure or formula. (need formula name)",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Explain what the outcome implies to the economy.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_4",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Identify one feature of a demand and supply diagram that the student personally finds difficult to remember, such as axis labels or the slope of the demand or supply curve.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Identify another distinct feature that the student personally finds difficult to remember, such as the equilibrium point, equilibrium price and quantity, or the direction of a curve shift.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_5",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Explained the source of demand-pull inflation.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Explained how demand-pull inflation raises prices.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Explained the source of cost-push inflation.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Explained how cost-push inflation raises prices.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_6",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "States that both firm types maximise profit where MR = MC.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Explains the perfectly competitive firm is a price-taker, so P = MR = MC.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Explains the monopolist faces a downward-sloping demand curve, so MR < Price at every output level.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Correctly concludes the monopolist produces a lower output at a higher price than the competitive outcome.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_7",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Correctly explains the relevant axis (Price on y-axis, Quantity on x-axis).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Correctly explains the demand schedule as a downward-sloping curve.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Correctly explains the supply schedule as an upward-sloping curve.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Correctly identifies equilibrium price/quantity at the intersection of the two curves.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_8",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Identifies specific cues/evidence from the article used in the reasoning.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Reaches a correct classification (supply-side or demand-side) based on those cues.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Transparently explains the reasoning process used to reach that classification.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_9",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Applied the correct calculation. (This year’s real GDP=Last year’s real GDP×(1+Growth rate))",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Provided the correct final answer. (need number)",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_10",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Correctly identify the opportunity cost of choosing Option A (the forgone benefit of Option B).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Correctly identify the opportunity cost of choosing Option B (the forgone benefit of Option A).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Compare the two opportunity costs and make a reasoned recommendation.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_11",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "States the correct PED formula (% change in Qd ÷ % change in P).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Calculates the % change in quantity demanded.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Calculates the % change in price and the final PED value.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Correctly interprets the result (elastic / inelastic / unit elastic).",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_12",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Identifies a valid check, such as tracing the causal mechanism, applying economic intuition, or checking consistency with economic theory.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Shows how fiscal or monetary policy affects aggregate demand, output, labour demand, and unemployment. Full marks require a clear causal chain.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Identify a distinct check, such as examining assumptions, testing alternative scenarios, considering side effects, or comparing the result with relevant economic conditions.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Apply the check using relevant conditions, such as the cause of unemployment, inflation, interest rates, government debt, policy effectiveness, time lags, or structural unemployment.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_13",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "States the expenditure identity: GDP = C + I + G + NX.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Correctly describes Consumption (C): household spending on goods/services.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Correctly describes Investment (I) : business spending on capital goods.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Correctly describes Government spending (G): Government expenditure.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Correctly describes Net Exports (NX) : exports minus imports.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Correctly identify the largest contributor (typically Consumption, C) with supporting reasoning/data.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_14",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Correctly compares the number of firms assumption (many firms in both, but scale differs in practice).",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Correctly compares the product assumption (homogeneous vs. differentiated product).",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Correctly compares entry/exit conditions (free entry/exit in both).",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Correctly compares pricing power (price-taker vs. some control over price).",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_15",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Establishes the initial market equilibrium.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Analyses the bad-weather shock (Supply shift left).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Analyses the stockpiling response.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Shows that supply shifts left while demand shifts right and that the new equilibrium is found using both new curves.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Determines the price effect.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Determines the quantity effect.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_7",
+        "criteria": "Explains the role of relative magnitudes.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_8",
+        "criteria": "Identify the comparison of the directional effects or relative magnitudes as the step that establishes certainty for price but not quantity.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_16",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Identifies speed of implementation as a decision factor.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Identifies political feasibility as a decision factor.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Identifies the current state of the economy (recession vs. overheating) as a decision factor.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Identifies time lags (implementation/impact lag) as a decision factor.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "States a reasoned overall preference/decision based on the factors discussed.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_17",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Correctly interpret what the unemployment rate itself measures.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Correctly interprets what the labour force participation rate measures.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Explains how a falling participation rate can mask true labour market weakness (e.g. discouraged workers not counted as unemployed).",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Reaches a balanced, reasoned judgement (not a simple yes/no) supported by the above reasoning.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_18",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Formulates a clear and testable hypothesis.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Explains the operation of a binding price ceiling.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Explain that housing suppliers in City A respond strongly to the reduction in rental returns.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Analyses the long-run outcome in City A.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Apply inelastic supply to City B.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Compare the size of the long-run supply effects.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_7",
+        "criteria": "Analyses housing affordability broadly.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_8",
+        "criteria": "Provides a logically supported conclusion or qualification.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_19",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Propose a tax on sugary drinks and explain how it shifts the supply curve to the left (upward), increases the price paid by consumers and reduces equilibrium quantity.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Incorporate the concept of price elasticity of demand to determine how responsive consumers are to an increase in the price of sugary drinks and guide the appropriate tax level.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Propose a subsidy on healthier beverages and explain how it shifts the supply curve to the right (downward), reduces the price paid by consumers and increases equilibrium quantity.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Incorporate the concept of price elasticity of demand to determine how responsive consumers are to a reduction in the price of healthier beverages and guide the appropriate subsidy level.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Integrate both policy instruments into a coordinated approach that discourages sugary drink consumption and encourages healthier alternatives, including monitoring consumption changes and adjusting the tax and subsidy where necessary.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_20",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Explain that a price ceiling is binding when it is set below the equilibrium price.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Explain that a binding price ceiling increases quantity demanded and decreases quantity supplied, resulting in a market shortage.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Recognize that although some consumers benefit from lower prices, others may be disadvantaged by shortages, long queues or reduced product quality.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Propose a self-monitoring approach to avoid incorrect assumptions, such as checking the conditions under which an economic policy is effective.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Explain how demand and supply diagrams can be used to verify one's own economic reasoning and identify potential errors.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Explain how considering different perspectives and unintended consequences can help avoid biased or one-sided conclusions.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_7",
+        "criteria": "Integrate economic analysis and personal self-monitoring strategies into a coherent approach to prevent similar mistakes and reach a balanced conclusion.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_21",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Calculate the Year 2 inflation rate (need number)<br><br>Formula: Inflation rate= [(CPI in current year−CPI in previous year​) / CPI in previous year] ×100",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Calculate the Year 3 inflation rate (need number)<br><br>Formula: Inflation rate= [(CPI in current year−CPI in previous year​) / CPI in previous year] ×100",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Judges the headline correctly. (Mention the headline is inaccurate.)",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Uses the CPI values to justify the judgement. (Explain why the headline is inaccurate.)",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Distinguishes inflation from the price level.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_6",
+        "criteria": "Identifies disinflation or distinguishes it from deflation.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_22",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Explains the short-run affordability benefit of a rent ceiling.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Explains the long-run supply shortage caused by suppressed returns to landlords/developers.",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Identifies a secondary effect (e.g. reduced housing quality, black market, misallocation).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Reaches a reasoned, balanced conclusion on long-run effectiveness.",
+        "maximum_marks_allowed": 2
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_23",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "States a clear, testable research question/hypothesis.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Specifies an appropriate model with relevant variables (price, income, substitutes, etc.).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Identifies an appropriate data source/type (e.g. panel data, survey, company records).",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Specifies an appropriate estimation method.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_5",
+        "criteria": "Identifies at least one limitation or identification challenge (e.g. endogeneity, omitted variables).",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  },
+  {
+    "question_id": "QUES_24",
+    "criteria": [
+      {
+        "criteria_id": "CR_1",
+        "criteria": "Identifies key assumptions made during the exercise (e.g. fixed vs. variable costs, revenue projections).",
+        "maximum_marks_allowed": 2
+      },
+      {
+        "criteria_id": "CR_2",
+        "criteria": "Reflects on opportunity costs that were considered or overlooked.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_3",
+        "criteria": "Evaluates the overall soundness/quality of the decision-making process.",
+        "maximum_marks_allowed": 1
+      },
+      {
+        "criteria_id": "CR_4",
+        "criteria": "Notes a lesson learned or potential improvement for next time.",
+        "maximum_marks_allowed": 1
+      }
+    ]
+  }
+]
