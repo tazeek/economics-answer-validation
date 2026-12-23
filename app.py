@@ -46,22 +46,29 @@ def init_state():
 
 
 def login_screen():
-    st.title("Social Media Comment Annotation")
-    st.markdown("## Welcome Back!")
+    st.title("EconsEssay: Essay Annotation Task")
 
     st.markdown("""
-    Thank you for participating in this annotation exercise again.
+    You will be provided with a series of synthetically generated essays.
+    Your task is to evaluate each essay through two stages.
+    """)
 
-    In this round, you will review comments from social media platforms. Each comment has been labelled with the following:
+    st.subheader("Stage 1: Rubric-based Assessment")
 
-    - **Overall emotion:** The emotion conveyed by the comment as a whole.
-    - **AI stance:** The comment's stance toward AI-generated advertising.
-    - **Relation to parent comment:** How the comment relates to its parent comment, if one is provided.
-    - **Aspect-emotion pairs:** The aspects discussed in the comment and the emotions associated with each aspect.
+    st.markdown("""
+    Evaluate the essay using the provided assessment rubrics. Read each
+    criterion carefully and assign an appropriate mark based on how well
+    the essay fulfils the specified requirements.
+    """)
 
-    We would appreciate your help in evaluating these labels based on your own interpretation of each comment. There are no right or wrong answers in terms of personal opinion; we are interested in your independent assessment of whether the labels accurately represent the comments.
+    st.subheader("Stage 2: Essay Fidelity Assessment")
 
-    Thank you for your time and contribution!
+    st.markdown("""
+    Evaluate the essay based on the following three dimensions:
+
+    - **Overall naturalness:** How natural does the essay read as a response written by a real student?
+    - **Writing consistency:** How consistent is the writing style throughout the essay?
+    - **Fidelity assessment:** To what extent does the essay resemble an authentic student-written response rather than text that appears artificially generated or overly constructed?
     """)
 
     comments = None
