@@ -282,6 +282,21 @@ def render_app(essays, questions, rubric):
         # Part II: the fidelity test
         fidelity_stage = render_fidelity(fidelity_saved)
 
+        # Save once all done
+        save_clicked = st.form_submit_button("Save comment", type="primary", use_container_width=True)
+
+        if save_clicked:
+
+            candidate = {
+                "rubric_answers": rubric_stage,
+                "fidelity_information": fidelity_saved,
+                "completed": False,
+                "last_saved_at": datetime.now(timezone.utc).isoformat()
+            }
+
+            # Check for completion
+            incomplete = False
+
     # Breakout point
     return
 
