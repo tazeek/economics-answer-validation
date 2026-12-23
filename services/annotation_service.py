@@ -1,10 +1,10 @@
 from typing import Any
 
 
-def get_comment_annotation(annotations: dict, comment_id: str) -> dict:
+def get_comment_annotation(annotations: dict, essay_id: str) -> dict:
 
     # Get the annotation of the current comment
-    return annotations.get(str(comment_id), {})
+    return annotations.get(str(essay_id), {})
 
 
 def is_comment_complete(annotation: dict, predicted_pairs: list[dict]) -> bool:

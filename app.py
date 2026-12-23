@@ -5,7 +5,7 @@ from streamlit_scroll_to_top import scroll_to_here
 import streamlit as st
 
 from components.comment_evaluation import render_stage_a
-from components.comment_view import render_comment
+from components.comment_view import render_essay
 from components.navigation import render_navigation
 from components.pair_evaluation import render_pair_validation
 from services.annotation_service import (
@@ -244,49 +244,17 @@ def render_app(essays, questions, rubric):
             st.session_state.current_index = 0
             st.rerun()
 
-    # Breakout point
-    return
-
-    # For the sidebar
-    with st.sidebar:
-
-        # Check if the dropdown has a new index selected
-        possible_new_index = render_navigation(comments, annotations, index) 
-
-        # Re-run if it is different
-        # We also need to ensure that this new index is not overwritten
-        if possible_new_index != index:
-            st.session_state.current_index = possible_new_index
-            st.session_state.can_ignore = True
-            st.rerun()
-
-        # For annotation help
-        if st.button("❓ Aspect Definition Help", use_container_width=True):
-            ...
-
-        st.divider()
-
-        # For signing out
-        if st.button("Sign out", use_container_width=True):
-            try:
-                persist_current()
-            except Exception as exc:
-                st.error(f"Could not save progress before signing out: {exc}")
-                return
-            
-            st.session_state.active_annotator = None
-            st.session_state.progress = None
-            st.session_state.current_index = 0
-            st.rerun()
-
     # Get the current index of the previous session
     index = st.session_state.current_index
-    comment = comments[index]
-    comment_id = str(comment["comment_id"])
+    essay = essays[index]
+    essay_id = str(essay["essay_id"])
 
     # Old annotations
-    current_labels = get_comment_annotation(annotations, comment_id)
-    predicted_pairs = render_comment(comment)
+    current_labels = get_comment_annotation(annotations, essay_id)
+    predicted_pairs = render_essay(essay, questions)
+
+    # Breakout point
+    return
 
     # Saved annotations
     stage_a_saved = current_labels.get("stage_a", {})
@@ -361,7 +329,7 @@ def main():
 
     # Load the files for global usage: essay, question, rubric
     essays, questions, rubric = load_files()
-    
+
     # Get the next selected index
     if ('can_ignore' in st.session_state) and st.session_state.can_ignore:
         ...

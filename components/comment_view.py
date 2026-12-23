@@ -16,39 +16,14 @@ def parent_text_dilemma(comment):
     return comment.get('parent_text')
 
 
-def render_comment(comment: dict) -> list[dict]:
+def render_essay(essay, question) -> list[dict]:
 
-    st.markdown(f"### Comment `{comment['comment_id']}`")
+    st.markdown(f"### ID: `{essay['essay_id']}`")
 
-    parent_text = parent_text_dilemma(comment)
+    st.markdown("**Question**")
+    #st.info(f"{parent_text}")
 
-    st.markdown("**Parent comment / context**")
-    st.info(f"{parent_text}")
+    st.markdown("**Answered Essay:**")
+    st.info(essay['essay'])
 
-    st.markdown("**Comment to be evaluated**")
-    st.info(comment["post_comment"] or "[Comment text unavailable]")
-
-    # Parse the pairs
-    aspect_pairs = comment['aspects']
-
-    with st.expander("Comment label information", expanded=True):
-
-        left, right = st.columns(2)
-
-        with left:
-            st.markdown(f"**Overall emotion:** {comment.get('emotion') or 'Not provided'}")
-            st.markdown(f"**AI stance:** {comment.get('stance_label') or 'Not provided'}")
-            st.markdown(f"**Parent relation:** {comment.get('relation_label') or 'Not provided'}")
-
-        with right:
-
-            st.markdown("**Aspect–emotion pairs:**")
-            if not aspect_pairs:
-                st.caption("No pairs found from the comment.")
-
-            for i, pair in enumerate(aspect_pairs, 1):
-                st.markdown(f"{i}. **{pair['aspect']}** — {pair['emotion']}")
-                if pair["evidence"]:
-                    st.caption(f"**Evidence**: “{pair['evidence']}”")
-
-    return aspect_pairs
+    return None
