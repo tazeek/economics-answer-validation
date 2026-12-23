@@ -4,7 +4,7 @@ from streamlit_scroll_to_top import scroll_to_here
 
 import streamlit as st
 
-from components.comment_evaluation import render_stage_a
+from components.comment_evaluation import render_rubric
 from components.comment_view import render_essay
 from components.navigation import render_navigation
 from components.pair_evaluation import render_pair_validation
@@ -190,7 +190,7 @@ def render_completed():
         st.session_state.current_index = 0
         st.rerun()
 
-def get_question(questions, id):
+def essay_helper(questions, id):
 
     for question in questions:
         if question['question_id'] == id:
@@ -255,14 +255,27 @@ def render_app(essays, questions, rubric):
     # Get the current index of the previous session
     index = st.session_state.current_index
     essay = essays[index]
+
     essay_id = str(essay["essay_id"])
-
     question_id = essay['question_id']
-    question_obj = get_question(questions, question_id)
 
-    # Old annotations
+    question_obj = essay_helper(questions, question_id)
+    rubric_obj = essay_helper(rubric, question_id)
+
+    # Prepare the display
     current_labels = get_comment_annotation(annotations, essay_id)
     predicted_pairs = render_essay(essay, question_obj)
+
+    # Saved annotations
+    rubric_saved = current_labels.get("rubric_answers", {})
+    pair_saved = current_labels.get("pairs", [])
+    missing_saved = current_labels.get("missing_pairs_feedback", "")
+
+    # Create the annotation options
+    with st.form(f"annotation_form_{essay_id}"):
+
+        # Part I: the rubric
+        rubric_stage = render_rubric(essay_id, rubric_obj, rubric_saved)
 
     # Breakout point
     return

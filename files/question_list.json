@@ -84,7 +84,7 @@
     "question_id": "QUES_11",
     "bloom": "Application",
     "knowledge_dimension": "Procedural",
-    "prompt": "Calculate price elasticity of demand given a price change from $10 to $14 and quantity falling from 100 to 60 units.",
+    "prompt": "Calculate price elasticity of demand given a price change from \\$10 to \\$14 and quantity falling from 100 to 60 units.",
     "key_aspect": "Perform a procedure",
     "evaluate": "Carrying out a known procedure or method to complete a task."
   },

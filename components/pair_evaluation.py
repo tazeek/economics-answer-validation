@@ -7,7 +7,6 @@ ASPECTS = [
 ]
 EMOTIONS = ["positive", "negative", "neutral", "mixed", "other"]
 
-
 def render_pair_validation(comment_id: str, predicted_pairs: list[dict], saved_pairs: list[dict], saved_missing_feedback: str = "") -> tuple[list[dict], str]:
     """Stage B: validate each predicted pair and capture omitted pairs."""
 

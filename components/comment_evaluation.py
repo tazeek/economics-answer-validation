@@ -1,11 +1,55 @@
 import streamlit as st
 
-def render_stage_a(comment: dict, saved: dict) -> dict:
+def _index(options: list, value):
+
+    try:
+        return options.index(value)
+    except ValueError:
+        return None
+
+def render_rubric(essay_id, rubric, saved_rubric):
+
+    st.markdown("## Rubric Answering")
+    st.caption("Give marks where necessary if the essay fulfills the conditions or such")
+
+    saved_rubric = saved_rubric or []
+    criterias = rubric['criteria']
+
+    results = []
+
+    for idx, criteria in enumerate(criterias):
+
+        old = saved_rubric[idx] if idx < len(saved_rubric) else {}
+
+        criteria_id = criteria['criteria_id']
+
+        maximum_marks = criteria['maximum_marks_allowed']
+        possible_marks = list(range(0, maximum_marks + 1))
+
+        # Display the criteria
+        marks_given = st.radio(
+            f"{criteria['criteria']} (Maximum marks: {criteria['maximum_marks_allowed']})",
+            possible_marks,
+            index=_index(possible_marks, old.get("marks_given")),
+            key=f"marks_{essay_id}_{criteria_id}",
+            horizontal=True,
+        )
+
+        # Add to the array
+        results.append({
+            "criteria_id": criteria_id,
+            "marks_given": marks_given, 
+        })
+        
+
+    return None
+
+def blank(comment: dict, rubric_obj, rubric_saved: dict) -> dict:
 
     # Create the top
-    st.markdown("## Stage A — Comment-level validation")
+    st.markdown("## Stage A — Rubric Marking")
 
-    saved = saved or {}
+    rubric_saved = rubric_saved or {}
     options = ["Yes", "No", "Uncertain"]
 
     emotion_ok = st.radio(
