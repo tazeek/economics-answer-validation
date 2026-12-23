@@ -23,112 +23,11 @@ if "scroll_to_top" in st.session_state:
     scroll_to_here(0, key="top_anchor")  # 0 ms delay
     st.session_state.scroll_to_top = False  # Reset state
 
-@st.dialog("Aspect Definition Guideline")
-def show_annotation_help():
-    definitions = {
-        "Realism": (
-            "Evaluates how realistic, natural, and consistent the ad looks "
-            "and sounds, including visual glitches, unnatural movements "
-            "or faces, inconsistent objects, and awkward audio."
-        ),
-        "Visual Centric": (
-            "Evaluates the ad's visual qualities, including style, color, "
-            "lighting, composition, animation, camera work, detail, "
-            "and visual polish."
-        ),
-        "Authenticity": (
-            "Evaluates whether the ad feels human-made, creative, skillful, "
-            "or soulful, including comparisons between AI and human artistry "
-            "or traditional production."
-        ),
-        "Labor & Employability": (
-            "Evaluates concerns or opinions about AI replacing human workers, "
-            "causing job losses, changing industries, or making human labor "
-            "unnecessary or less efficient."
-        ),
-        "Corporate Motives": (
-            "Evaluates the company's perceived intentions and priorities in "
-            "using AI, including greed, laziness, cutting corners, and "
-            "prioritizing profits over quality or people."
-        ),
-        "Cost & Efficiency": (
-            "Evaluates the financial and operational benefits or drawbacks "
-            "of using AI, including production costs, savings, speed, budgets, "
-            "and return on investment."
-        ),
-        "Transparency & Detectability": (
-            "Evaluates whether AI use is disclosed honestly and whether "
-            "audiences can identify AI-generated content, including concerns "
-            "about deception, misleading advertising, and missing disclosures."
-        ),
-        "Brand Perception": (
-            "Evaluates how the ad influences the brand's reputation, identity, "
-            "heritage, trust, and relationship with its audience, including "
-            "intentions to boycott or continue supporting the brand."
-        ),
-        "AI Capability": (
-            "Evaluates AI's technical and creative abilities, limitations, "
-            "accessibility, and improvement, including its capacity to produce "
-            "compelling stories, humor, or coherent content."
-        ),
-        "Use-case Appropriateness": (
-            "Evaluates whether using AI is suitable for the ad's purpose, "
-            "message, or product, including whether AI fits emotional, "
-            "creative, practical, or social contexts."
-        ),
-        "Societal & Ethical Implications": (
-            "Evaluates broader ethical, legal, and societal consequences of AI, "
-            "including copyright, training data, misinformation, regulation, "
-            "and impacts on culture and society."
-        ),
-        "General Reaction": (
-            "Captures an overall reaction to the ad without identifying a "
-            "specific aspect, such as general praise, criticism, surprise, "
-            "or amusement."
-        ),
-        "N/A": (
-            "Applies to comments unrelated to AI-generated ads or content, "
-            "including bot messages, deleted-comment placeholders, gibberish, "
-            "or off-topic discussion."
-        ),
-    }
+def find_next_incomplete(essays, annotations, current_index):
 
-    for aspect, definition in definitions.items():
-        st.markdown(f"**{aspect}**")
-        st.write(definition)
-        st.divider()
-
-    if st.button("Close", use_container_width=True):
-        st.rerun()
-
-def show_stance_information():
-
-    st.markdown("# Definition of Stance and Parent Relation labels")
-
-    st.markdown("### AI Stance")
-    st.markdown("""
-    - **Favor:** Supports or welcomes the use of AI in this context.
-    - **Against:** Criticizes or opposes the use of AI in this context.
-    - **Neutral:** Discusses AI without taking a clear position.
-    - **None:** Does not engage with AI (e.g., discusses only the product or is off-topic).
-    """)
-
-    st.markdown("### Relation to Parent Comment")
-    st.markdown("""
-    - **Agree:** Supports or reinforces the parent's point.
-    - **Disagree:** Challenges or contradicts the parent's point.
-    - **Neutral:** Responds without clearly agreeing or disagreeing.
-    - **Unrelated:** Does not meaningfully engage with the parent's point.
-    - **Not applicable:** No parent comment is provided.
-    """)
-
-    return None
-
-def find_next_incomplete(comments, annotations, current_index):
-
-    for idx, comment in enumerate(comments):
-        comment_id = comment["comment_id"]
-        state = annotations.get(comment_id, {})
+    for idx, essays in enumerate(essays):
+        essay_id = essays["essay_id"]
+        state = annotations.get(essay_id, {})
 
         if not state.get("completed", False):
             return idx
@@ -329,11 +228,9 @@ def render_app(comments: list[dict]):
             st.session_state.can_ignore = True
             st.rerun()
 
-        show_stance_information()
-
         # For annotation help
         if st.button("❓ Aspect Definition Help", use_container_width=True):
-            show_annotation_help()
+            ...
 
         st.divider()
 
@@ -442,8 +339,7 @@ def main():
     if ('can_ignore' in st.session_state) and st.session_state.can_ignore:
         ...
     else:
-        ...
-        #st.session_state.current_index = find_next_incomplete(essays,st.session_state.progress['annotations'],0)
+        st.session_state.current_index = find_next_incomplete(essays,st.session_state.progress['annotations'],0)
 
     # Check for active annotator from the database
     # Load the progress from what was completed
