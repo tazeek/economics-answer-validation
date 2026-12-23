@@ -31,7 +31,7 @@ def is_comment_complete(annotation: dict, predicted_pairs: list[dict]) -> bool:
 def completed_count(comments: list[dict], annotations: dict) -> int:
 
     # Find the number of comments completed
-    return sum(bool(annotations.get(str(c["comment_id"]), {}).get("completed")) for c in comments)
+    return sum(bool(annotations.get(str(c["essay_id"]), {}).get("completed")) for c in comments)
 
 
 def build_final_submission(user_id: str, comments: list[dict], annotations: dict, submission_reference: str, submitted_at: str) -> dict[str, Any]:

@@ -191,7 +191,7 @@ def render_completed():
         st.rerun()
 
 
-def render_app(comments: list[dict]):
+def render_app(essays, questions, rubric):
 
     # Load the progress
     user_id = st.session_state.active_annotator
@@ -203,8 +203,15 @@ def render_app(comments: list[dict]):
 
     # Load the annotations and display
     annotations = progress.setdefault("annotations", {})
-    total = len(comments)
-    done = completed_count(comments, annotations)
+    total = len(essays)
+    done = completed_count(essays, annotations)
+
+    st.title("EconsEssay: Essay Validation")
+    st.markdown(f"Signed in as `{user_id}`")
+    st.progress(done / total, text=f"Completed {done} of {total} essays")
+
+    # Breakout point
+    return
 
     st.title("Social Media AI-generated Ad Annotation")
     st.markdown(f"Signed in as `{user_id}`")
@@ -328,7 +335,6 @@ def main():
         return
 
     # Load the files for global usage: essay, question, rubric
-    user_id = st.session_state.active_annotator
     essays, questions, rubric = load_files()
 
     print(len(essays))
@@ -347,7 +353,7 @@ def main():
         st.session_state.progress = load_progress(st.session_state.active_annotator)
 
     # Create the app layout
-    #render_app(comments)
+    render_app(essays, questions, rubric)
 
 if __name__ == "__main__":
     main()
