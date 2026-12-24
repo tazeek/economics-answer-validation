@@ -11,8 +11,7 @@ def render_fidelity(fidelity_saved, essay_id):
 
     naturalness = None
     consistency = None
-    fidelity = None
-
+    
     with st.expander("Essay Fidelity Assessment", expanded=True):
         
         # Q1: Overall Naturalness
@@ -49,32 +48,10 @@ def render_fidelity(fidelity_saved, essay_id):
             horizontal=True
         )
 
-        # Q3: Fidelity Assessment
-        text = "To what extent does the essay resemble an authentic student-written " + \
-                "response rather than text that appears artificially generated or " + \
-                "overly constructed?"
-
-        fidelity_options = [
-            "Not at all",
-            "To a small extent",
-            "To a moderate extent",
-            "To a large extent",
-            "To a very large extent"
-        ]
-
-        fidelity = st.radio(
-            text,
-            fidelity_options,
-            key=f"fidelity_assessment_{essay_id}",
-            index=_index(fidelity_options, fidelity_saved.get("fidelity_assessment")),
-            horizontal=True
-        )
-
     # Return annotations
     return {
         "overall_naturalness": naturalness,
-        "writing_consistency": consistency,
-        "fidelity_assessment": fidelity
+        "writing_consistency": consistency
     }
 
 def render_rubric(essay_id, rubric, saved_rubric):

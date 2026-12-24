@@ -66,7 +66,6 @@ def login_screen():
 
     - **Overall naturalness:** How natural does the essay read as a response written by a real student?
     - **Writing consistency:** How consistent is the writing style throughout the essay?
-    - **Fidelity assessment:** To what extent does the essay resemble an authentic student-written response rather than text that appears artificially generated or overly constructed?
     """)
 
     comments = None

@@ -10,7 +10,7 @@ def is_essay_complete(candidate):
 
     # Check for fidelity
     fidelity_related = candidate.get("fidelity_information", {})
-    checks = ["overall_naturalness", "writing_consistency", "fidelity_assessment"]
+    checks = ["overall_naturalness", "writing_consistency"]
 
     if any(not fidelity_related.get(key) for key in checks):
         return False
